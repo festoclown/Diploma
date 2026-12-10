@@ -70,8 +70,11 @@ run_script('build_main_tables.py', '--results', diagnostics, '--out', out / 'tab
 run_script('analyze_h1.py', '--results', main / 'rectangles.csv', '--out', out / 'tables')
 run_script('build_experiment_figures.py', '--results', main, '--diagnostics', diagnostics,
            '--refinement', refinement, '--out', out / 'figures')
+run_script('run_significance.py', '--out', out / 'significance')
+run_script('plot_significance.py', '--results', out / 'significance', '--out', out / 'figures')
 record = dict(status='complete', elapsed_seconds=perf_counter() - started, stages=stages,
     input_sha256=hashlib.sha256(fixture.read_bytes()).hexdigest(), environment=environment(),
-    decisions=len(draws), input_files=len(manifest))
+    decisions=len(draws), input_files=len(manifest),
+    significance_input_sha256=hashlib.sha256((project / "fixtures/significance_inputs.zip").read_bytes()).hexdigest())
 (out / 'run_manifest.json').write_text(json.dumps(record, ensure_ascii=False, indent=2))
 print(f'Completed all paper experiments in {record["elapsed_seconds"]:.1f} s: {out}')

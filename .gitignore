@@ -245,3 +245,6 @@ slides/data/losses.csv
 !/slides/main.pdf
 /code/docs/*
 !/code/docs/README.md
+
+# Compact fixed pools for statistical experiments
+!code/fixtures/significance_inputs.zip

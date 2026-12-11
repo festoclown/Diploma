@@ -50,7 +50,7 @@ def forest(summary):
     configure_y(ax, d)
     ax.axvline(0, color="black", linewidth=1)
     ax.set_xlabel("Разность проверочного ARI: M6 − M1")
-    ax.set_title(f"{d.n.iloc[0]} раскрытий, 20 меток: эффект адаптивного допуска", fontsize=12)
+    ax.set_title(f"{d.n.iloc[0]} раскрытий, 20 меток: эффект адаптивного порога", fontsize=12)
     handles = [Line2D([], [], color=color, marker="o", label=name, linewidth=2)
                for name, color in DOMAINS.values()]
     handles.append(Line2D([], [], color="black", marker="*", linestyle="none", label="p Холма < 0,05 (среднее)"))
@@ -136,7 +136,7 @@ def fixed_contrast(summary, risk):
     ax2.xaxis.set_major_locator(MaxNLocator(5))
     ax2.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
     fig.suptitle("Изменение качества и риска при переходе от M5 к M6\n"
-                 "Фиксированный и адаптивный допуск, 20 раскрытых меток\n"
+                 "Фиксированный и адаптивный пороги отбора, 20 меток\n"
                  "* тест Мак-Немара после Холма: p < 0,05; † новые наборы", fontsize=10)
     return fig
 

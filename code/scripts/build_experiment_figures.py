@@ -51,7 +51,7 @@ for ax,budget in zip(axes,[20,50]):
         ax.scatter(gain.mean(),position-.12,s=35,color="C3",marker="D",zorder=4)
     ax.set_yticks(range(6),list(names.values()))
     ax.axvline(0,color="grey",lw=1)
-    ax.set(title=f"{budget} меток, 20 раскрытий",xlabel="Выигрыш M6 по ARI")
+    ax.set(title=f"{budget} меток, 20 раскрытий",xlabel="Изменение ARI: M6 − M1")
 save(fig,"domain_gain")
 pilots=pd.read_csv(args.results/"pilots.csv")
 fig,axes=plt.subplots(1,2,figsize=(10,4.8),sharex=True)
@@ -83,7 +83,7 @@ paired["paired"]=paired["left-right"]-paired["up-down"]
 for seed,g in paired.groupby("seed"):
     means=g.groupby("budget").paired.mean()
     axes[1,0].plot(means.index,means.values,marker="o",label=f"нач. знач. {seed}")
-axes[1,0].set(xlabel="Число меток",ylabel="Средняя парная разность выигрышей",xticks=[4,8,20])
+axes[1,0].set(xlabel="Число меток",ylabel="Средняя разность изменений ARI",xticks=[4,8,20])
 axes[1,0].legend()
 for pos,budget in enumerate([4,8,20]):
     for color,(seed,offset) in enumerate(zip([101,102,103],[-.2,0,.2])):
